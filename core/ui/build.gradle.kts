@@ -1,0 +1,44 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins {
+    alias(libs.plugins.multiplatform)
+    alias(libs.plugins.androidLib)
+    alias(libs.plugins.compose)
+    alias(libs.plugins.composeCompiler)
+}
+
+kotlin {
+    jvm { compilerOptions.jvmTarget.set(JvmTarget.JVM_17) }
+    android {
+        namespace = "ru.kinoatlas.core.ui"
+        compileSdk = 37
+        minSdk = 24
+        compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
+        androidResources { enable = true }
+    }
+    iosArm64()
+    iosSimulatorArm64()
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(libs.runtime)
+            implementation(libs.foundation)
+            implementation(libs.material)
+            implementation(libs.resources)
+            implementation(libs.coroutines)
+            implementation(project(":core:domain"))
+            implementation(libs.coil)
+            implementation(libs.coilNetwork)
+        }
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+            implementation(libs.coroutinesTest)
+        }
+    }
+}
+
+compose.resources {
+    publicResClass = true
+    packageOfResClass = "ru.kinoatlas.ui.resources"
+    generateResClass = always
+}

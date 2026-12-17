@@ -1,0 +1,17 @@
+[libraries]
+activity = "androidx.activity:activity-compose:1.13.0"
+runtime = "org.jetbrains.compose.runtime:runtime:1.12.1"
+foundation = "org.jetbrains.compose.foundation:foundation:1.12.1"
+material = "org.jetbrains.compose.material3:material3:1.12.0-alpha03"
+resources = "org.jetbrains.compose.components:components-resources:1.12.1"
+swing = "org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0"
+coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
+coroutinesTest = "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0"
+
+[plugins]
+androidApp = { id = "com.android.application", version = "9.1.1" }
+androidLib = { id = "com.android.kotlin.multiplatform.library", version = "9.1.1" }
+multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version = "2.4.20" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version = "2.4.20" }
+compose = { id = "org.jetbrains.compose", version = "1.12.1" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version = "2.4.20" }

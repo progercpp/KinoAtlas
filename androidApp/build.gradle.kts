@@ -1,0 +1,28 @@
+plugins {
+    alias(libs.plugins.androidApp)
+    alias(libs.plugins.composeCompiler)
+}
+
+android {
+    namespace = "ru.kinoatlas.android"
+    compileSdk = 37
+    defaultConfig {
+        applicationId = "ru.kinoatlas.android"
+        minSdk = 24
+        targetSdk = 37
+        versionCode = 1
+        versionName = "1.0"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures { compose = true }
+    packaging.resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "META-INF/INDEX.LIST")
+}
+
+dependencies {
+    implementation(project(":shared"))
+    implementation(libs.activity)
+    implementation(libs.runtime)
+}

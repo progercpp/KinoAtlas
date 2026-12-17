@@ -2,7 +2,9 @@ package ru.kinoatlas.desktop
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
+import ru.kinoatlas.network.demoMode
 import org.junit.Test
 import ru.kinoatlas.shared.App
 
@@ -33,5 +35,32 @@ class LaunchTest {
         compose.onNodeWithTag("nav_profile").performClick()
         compose.onNodeWithTag("language_ru").performClick()
         compose.onNodeWithText("Язык приложения").assertIsDisplayed()
+    }
+
+    private fun awaitTag(tag: String): SemanticsNodeInteraction {
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().size == 1
+        }
+        return compose.onNodeWithTag(tag)
+    }
+
+    @Test fun browseAndSaveFromDetails() {
+        assumeTrue(demoMode)
+        compose.setContent { App() }
+        awaitTag("movie_258687").performClick()
+        awaitTag("list_pane").assertIsDisplayed()
+        awaitTag("detail_save").performScrollTo().performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag("detail_save") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+        awaitTag("detail_back").performClick()
+        awaitTag("nav_favorites").performClick()
+        awaitTag("movie_258687").performClick()
+        awaitTag("detail_save").performScrollTo().performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag("detail_save") and isNotSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+        awaitTag("detail_back").performClick()
+        compose.onNodeWithTag("movie_258687").assertDoesNotExist()
     }
 }

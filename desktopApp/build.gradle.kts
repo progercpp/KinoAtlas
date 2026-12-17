@@ -17,11 +17,13 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.swing)
     testImplementation(kotlin("test"))
+    testImplementation(project(":core:network"))
     testImplementation("org.jetbrains.compose.ui:ui-test-junit4-desktop:1.12.1")
 }
 
 compose.desktop {
     application {
+        jvmArgs += listOf("--enable-native-access=ALL-UNNAMED")
         mainClass = "ru.kinoatlas.desktop.MainKt"
         nativeDistributions {
             packageName = "KinoAtlas"

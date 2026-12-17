@@ -28,6 +28,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -129,7 +131,7 @@ fun DetailScreen(
         if (movie != null || failed || loading) {
             IconButton(
                 onClick = onBack,
-                modifier = Modifier.align(Alignment.TopStart).padding(start = inset - 4.dp, top = 10.dp)
+                modifier = Modifier.testTag("detail_back").align(Alignment.TopStart).padding(start = inset - 4.dp, top = 10.dp)
                     .size(48.dp).background(Color(0xDB18191C), CircleShape),
             ) {
                 AtlasIcon(
@@ -179,7 +181,8 @@ private fun MovieSummary(
             Text(origin, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
         if (onFavorite != null) {
-            val button = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 50.dp)
+            val button = Modifier.testTag("detail_save").semantics { selected = favorite }
+                .padding(top = 8.dp).fillMaxWidth().heightIn(min = 50.dp)
             if (favorite) {
                 OutlinedButton(onClick = onFavorite, modifier = button) {
                     AtlasIcon(

@@ -7,16 +7,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.CancellationException
 import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.dsl.koinConfiguration
 import ru.kinoatlas.detail.*
-import ru.kinoatlas.favorites.FavoritesViewModel
-import ru.kinoatlas.domain.Movie
+import ru.kinoatlas.favorites.*
 import ru.kinoatlas.main.*
-import ru.kinoatlas.ui.*
 import ru.kinoatlas.network.demoMode
+import ru.kinoatlas.ui.*
 
 @Composable
 fun App() {
@@ -36,34 +34,19 @@ private fun Library(
     detail: DetailViewModel = koinViewModel(),
     favorites: FavoritesViewModel = koinViewModel(),
 ) {
-    var items by remember { mutableStateOf(emptyList<Movie>()) }
+    val list by catalog.state.collectAsState()
+    val film by detail.state.collectAsState()
+    val saved by favorites.state.collectAsState()
     var selected by remember { mutableStateOf<Int?>(null) }
-    var movie by remember { mutableStateOf<Movie?>(null) }
-    var attempt by remember { mutableStateOf(0) }
-    var loading by remember { mutableStateOf(true) }
-    var failed by remember { mutableStateOf(false) }
-    val grid = rememberLazyGridState()
-    val ids by favorites.ids.collectAsState(emptySet())
-    val saved by favorites.movies.collectAsState(emptyList())
     var showSaved by remember { mutableStateOf(false) }
-    val toggle: (Int) -> Unit = { favorites.setFavorite(it, it !in ids) }
-    LaunchedEffect(selected, attempt) {
-        val id = selected
-        movie = null
-        failed = false
-        loading = true
-        try {
-            if (id != null) detail.load(id).collect { movie = it; loading = false }
-            else if (items.isEmpty()) catalog.load().collect { items = it.items; loading = false }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (_: Exception) {
-            failed = true
-        } finally {
-            loading = false
-        }
-    }
+    val grid = rememberLazyGridState()
+    val favoritesGrid = rememberLazyGridState()
+    val open: (Int) -> Unit = { id -> detail.open(id); selected = id }
 
+    LaunchedEffect(Unit) {
+        catalog.load()
+        favorites.observe()
+    }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(
             Modifier.fillMaxWidth().padding(16.dp),
@@ -79,14 +62,22 @@ private fun Library(
                 Text(if (showSaved) "Каталог" else "Избранное")
             }
         }
-        if (selected == null && showSaved) {
-            MovieGrid(saved, ids, false, false, false, {}, {}, { selected = it }, toggle, favoritesOnly = true)
-        } else if (selected == null) {
-            CatalogScreen(items, ids, loading, failed, false, {}, { attempt++ },
-                { selected = it }, toggle, gridState = grid)
-        } else {
-            DetailScreen(movie, selected in ids, loading, failed, { attempt++ }, { selected = null },
-                { movie?.id?.let(toggle) })
+        if (saved.writeFailed) {
+            TextButton(onClick = favorites::clearError) { Text("Не удалось изменить избранное · Закрыть") }
+        }
+        val id = selected
+        when {
+            id != null -> DetailScreen(
+                film.movie, id in saved.ids, film.loading, film.failed,
+                { detail.open(id) }, { selected = null }, { favorites.toggle(id) }
+            )
+            showSaved -> FavoritesScreen(
+                saved, favoritesGrid, open, favorites::toggle, favorites::observe
+            )
+            else -> CatalogScreen(
+                list.movies, saved.ids, list.loading, list.failed, false,
+                {}, catalog::load, open, favorites::toggle, gridState = grid
+            )
         }
     }
 }

@@ -33,6 +33,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -141,6 +142,7 @@ private fun MovieCard(
     Column(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(topStart = 14.dp, topEnd = 14.dp))
+            .testTag("movie_${movie.id}")
             .clickable(role = Role.Button, onClick = onOpen)
             .semantics { selected = active },
     ) {
@@ -151,7 +153,8 @@ private fun MovieCard(
             if (onFavorite != null) {
                 IconButton(
                     onClick = onFavorite,
-                    modifier = Modifier.align(Alignment.TopEnd).padding(2.dp).size(48.dp),
+                    modifier = Modifier.align(Alignment.TopEnd).padding(2.dp).size(48.dp)
+                        .testTag("save_${movie.id}").semantics { selected = favorite },
                 ) {
                     Box(
                         modifier = Modifier.size(34.dp).background(

@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.androidLib)
     alias(libs.plugins.compose)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.serialization)
 }
 
 kotlin {
@@ -42,6 +43,9 @@ kotlin {
             implementation(project(":features:main"))
             implementation(project(":features:detail"))
             implementation(project(":features:favorites"))
+            implementation(libs.navRuntime)
+            implementation(libs.navUi)
+            implementation(libs.navVm)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

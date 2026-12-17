@@ -13,4 +13,13 @@ class LaunchTest {
         compose.setContent { App() }
         compose.onNodeWithText("Киноатлас").assertIsDisplayed()
     }
+
+    @Test fun switchToFavoritesAndBack() {
+        compose.setContent { App() }
+        compose.onNodeWithTag("nav_favorites").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("nav_catalog").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Киноатлас").assertIsDisplayed()
+    }
 }

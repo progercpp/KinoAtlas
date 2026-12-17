@@ -24,6 +24,9 @@ room = "androidx.room:room-runtime:2.8.4"
 roomCompiler = "androidx.room:room-compiler:2.8.4"
 roomTesting = "androidx.room:room-testing:2.8.4"
 sqlite = "androidx.sqlite:sqlite-bundled:2.6.2"
+navRuntime = "androidx.navigation3:navigation3-runtime:1.1.7"
+navUi = "org.jetbrains.androidx.navigation3:navigation3-ui:1.1.1"
+navVm = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-navigation3:2.10.0"
 
 [plugins]
 androidApp = { id = "com.android.application", version = "9.1.1" }

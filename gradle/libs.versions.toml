@@ -7,6 +7,12 @@ resources = "org.jetbrains.compose.components:components-resources:1.12.1"
 swing = "org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.11.0"
 coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0"
 coroutinesTest = "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0"
+koin = "io.insert-koin:koin-core:4.2.2"
+koinCompose = "io.insert-koin:koin-compose:4.2.2"
+koinVm = "io.insert-koin:koin-compose-viewmodel:4.2.2"
+lifecycle = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0"
+coil = "io.coil-kt.coil3:coil-compose:3.6.3"
+coilNetwork = "io.coil-kt.coil3:coil-network-ktor3:3.6.3"
 
 [plugins]
 androidApp = { id = "com.android.application", version = "9.1.1" }

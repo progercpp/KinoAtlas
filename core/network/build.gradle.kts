@@ -17,8 +17,13 @@ kotlin {
     iosSimulatorArm64()
 
     sourceSets {
+        commonMain.dependencies {
+            implementation(libs.coroutines)
+            implementation(project(":core:domain"))
+        }
         commonTest.dependencies {
             implementation(kotlin("test"))
+            implementation(libs.coroutinesTest)
         }
     }
 }

@@ -25,9 +25,17 @@ kotlin {
             implementation(libs.foundation)
             implementation(libs.material)
             implementation(libs.resources)
+            implementation(libs.coroutines)
+            implementation(project(":core:domain"))
+            implementation(project(":core:ui"))
+            implementation(libs.koin)
+            implementation(libs.lifecycle)
+            implementation(libs.koinVm)
+            implementation(libs.koinCompose)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
+            implementation(libs.coroutinesTest)
         }
     }
 }

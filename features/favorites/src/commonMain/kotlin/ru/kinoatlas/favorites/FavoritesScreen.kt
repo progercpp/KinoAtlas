@@ -12,12 +12,13 @@ fun FavoritesScreen(
     onOpen: (Int) -> Unit,
     onFavorite: (Int) -> Unit,
     onRetry: () -> Unit,
+    onNext: () -> Unit,
     modifier: Modifier = Modifier,
     selectedId: Int? = null,
 ) {
     MovieGrid(
         movies = state.movies, favoriteIds = state.ids, loading = state.loading,
-        failed = state.failed, canLoadMore = false, onNext = {}, onRetry = onRetry,
+        failed = state.failed, canLoadMore = state.hasNext, onNext = onNext, onRetry = onRetry,
         onOpen = onOpen, onFavorite = onFavorite, modifier = modifier,
         selectedId = selectedId, gridState = grid, favoritesOnly = true,
     )

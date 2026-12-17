@@ -72,11 +72,11 @@ private fun Library(
                 { detail.open(id) }, { selected = null }, { favorites.toggle(id) }
             )
             showSaved -> FavoritesScreen(
-                saved, favoritesGrid, open, favorites::toggle, favorites::observe
+                saved, favoritesGrid, open, favorites::toggle, favorites::observe, favorites::loadNextPage
             )
             else -> CatalogScreen(
-                list.movies, saved.ids, list.loading, list.failed, false,
-                {}, catalog::load, open, favorites::toggle, gridState = grid
+                list.movies, saved.ids, list.loading, list.failed, list.hasNext,
+                catalog::loadNextPage, catalog::loadNextPage, open, favorites::toggle, gridState = grid
             )
         }
     }

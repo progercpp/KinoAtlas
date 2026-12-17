@@ -1,14 +1,11 @@
 package ru.kinoatlas.domain
 
-class MovieRepository(private val source: MovieSource) {
-    suspend fun catalog(page: Int) = source.catalog(page)
-    suspend fun details(id: Int) = source.details(id)
-}
+import kotlinx.coroutines.flow.Flow
 
-class GetMovies(private val repository: MovieRepository) {
-    suspend operator fun invoke(page: Int) = repository.catalog(page)
-}
-
-class GetMovie(private val repository: MovieRepository) {
-    suspend operator fun invoke(id: Int) = repository.details(id)
+interface MovieRepository {
+    fun catalog(page: Int): Flow<MoviePage>
+    fun details(id: Int): Flow<Movie>
+    fun favoriteIds(): Flow<Set<Int>>
+    fun favorites(limit: Int, offset: Int): Flow<List<Movie>>
+    suspend fun setFavorite(id: Int, value: Boolean)
 }

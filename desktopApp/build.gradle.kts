@@ -30,3 +30,9 @@ compose.desktop {
         }
     }
 }
+
+// Desktop tests never touch the user's catalogue or preferences.
+tasks.test {
+    systemProperty("user.home", layout.buildDirectory.dir("test-home").get().asFile)
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}

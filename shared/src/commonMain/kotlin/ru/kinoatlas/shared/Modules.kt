@@ -2,24 +2,34 @@ package ru.kinoatlas.shared
 
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
-import ru.kinoatlas.main.CatalogViewModel
+import ru.kinoatlas.db.MovieDatabase
+import ru.kinoatlas.db.MovieStore
 import ru.kinoatlas.detail.DetailViewModel
-import ru.kinoatlas.favorites.FavoritesViewModel
 import ru.kinoatlas.domain.*
+import ru.kinoatlas.favorites.FavoritesViewModel
+import ru.kinoatlas.main.CatalogViewModel
 import ru.kinoatlas.network.createSource
+import ru.kinoatlas.network.demoMode
 
-val dataModule = module {
+private fun dataModule(database: MovieDatabase) = module {
     single<MovieSource> { createSource() }
-    single { MovieRepository(get()) }
+    single { MovieStore(database) }
+    single<MovieRepository> {
+        CachedMovieRepository(get(), get(), if (demoMode) "demo" else "top250")
+    }
 }
 
-val domainModule = module {
+private val domainModule = module {
     factory { GetMovies(get()) }
     factory { GetMovie(get()) }
+    factory { GetFavoriteIds(get()) }
+    factory { GetFavorites(get()) }
+    factory { SetFavorite(get()) }
 }
 
-val mainModule = module { viewModel { CatalogViewModel(get()) } }
-val detailModule = module { viewModel { DetailViewModel(get()) } }
-val favoritesModule = module { viewModel { FavoritesViewModel() } }
+private val mainModule = module { viewModel { CatalogViewModel(get()) } }
+private val detailModule = module { viewModel { DetailViewModel(get()) } }
+private val favoritesModule = module { viewModel { FavoritesViewModel(get(), get(), get()) } }
 
-val appModules = listOf(dataModule, domainModule, mainModule, detailModule, favoritesModule)
+fun appModules(database: MovieDatabase) =
+    listOf(dataModule(database), domainModule, mainModule, detailModule, favoritesModule)

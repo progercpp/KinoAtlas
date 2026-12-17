@@ -12,6 +12,7 @@ import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.dsl.koinConfiguration
 import ru.kinoatlas.detail.*
+import ru.kinoatlas.favorites.FavoritesViewModel
 import ru.kinoatlas.domain.Movie
 import ru.kinoatlas.main.*
 import ru.kinoatlas.ui.*
@@ -19,7 +20,8 @@ import ru.kinoatlas.network.demoMode
 
 @Composable
 fun App() {
-    KoinApplication(configuration = koinConfiguration { modules(appModules) }) {
+    val database = appDatabase()
+    KoinApplication(configuration = koinConfiguration { modules(appModules(database)) }) {
         AtlasTheme(dark = true) {
             Surface(color = MaterialTheme.colorScheme.background) {
                 Library()
@@ -32,6 +34,7 @@ fun App() {
 private fun Library(
     catalog: CatalogViewModel = koinViewModel(),
     detail: DetailViewModel = koinViewModel(),
+    favorites: FavoritesViewModel = koinViewModel(),
 ) {
     var items by remember { mutableStateOf(emptyList<Movie>()) }
     var selected by remember { mutableStateOf<Int?>(null) }
@@ -40,14 +43,18 @@ private fun Library(
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
     val grid = rememberLazyGridState()
+    val ids by favorites.ids.collectAsState(emptySet())
+    val saved by favorites.movies.collectAsState(emptyList())
+    var showSaved by remember { mutableStateOf(false) }
+    val toggle: (Int) -> Unit = { favorites.setFavorite(it, it !in ids) }
     LaunchedEffect(selected, attempt) {
         val id = selected
         movie = null
         failed = false
         loading = true
         try {
-            if (id != null) movie = detail.load(id)
-            else if (items.isEmpty()) items = catalog.load().items
+            if (id != null) detail.load(id).collect { movie = it; loading = false }
+            else if (items.isEmpty()) catalog.load().collect { items = it.items; loading = false }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -67,12 +74,19 @@ private fun Library(
             Text("Киноатлас", style = MaterialTheme.typography.titleLarge)
             if (demoMode) Text("Демо", style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = { selected = null; showSaved = !showSaved }) {
+                Text(if (showSaved) "Каталог" else "Избранное")
+            }
         }
-        if (selected == null) {
-            CatalogScreen(items, emptySet(), loading, failed, false, {}, { attempt++ },
-                { selected = it }, null, gridState = grid)
+        if (selected == null && showSaved) {
+            MovieGrid(saved, ids, false, false, false, {}, {}, { selected = it }, toggle, favoritesOnly = true)
+        } else if (selected == null) {
+            CatalogScreen(items, ids, loading, failed, false, {}, { attempt++ },
+                { selected = it }, toggle, gridState = grid)
         } else {
-            DetailScreen(movie, false, loading, failed, { attempt++ }, { selected = null }, null)
+            DetailScreen(movie, selected in ids, loading, failed, { attempt++ }, { selected = null },
+                { movie?.id?.let(toggle) })
         }
     }
 }

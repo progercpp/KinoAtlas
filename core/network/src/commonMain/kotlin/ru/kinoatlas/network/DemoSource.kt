@@ -1,14 +1,22 @@
 package ru.kinoatlas.network
 
-import ru.kinoatlas.domain.*
+import ru.kinoatlas.domain.Movie
+import ru.kinoatlas.domain.MoviePage
+import ru.kinoatlas.domain.MovieSource
 
+/** Локальный каталог для запуска без регистрации в API. Постеры загружает интерфейс. */
 class DemoSource : MovieSource {
-    private val films = listOf(
-        Movie(258687, "Интерстеллар", "Interstellar", 2014, 8.7, "фантастика", "США", "Пилот ищет новый дом для людей за пределами Солнечной системы."),
-        Movie(370, "Унесённые призраками", "Sen to Chihiro no kamikakushi", 2001, 8.5, "аниме", "Япония", "Тихиро попадает в город духов."),
-        Movie(683999, "Гранд Будапешт", "The Grand Budapest Hotel", 2014, 7.9, "комедия", "США", "История консьержа и его молодого напарника."),
-    )
+    private val pages = demoMovies.chunked(12)
 
-    override suspend fun catalog(page: Int) = MoviePage(films, 1, 1)
-    override suspend fun details(id: Int) = films.first { it.id == id }
+    override suspend fun catalog(page: Int): MoviePage {
+        require(page > 0) { "Нумерация страниц начинается с единицы" }
+        return MoviePage(
+            items = pages.getOrNull(page - 1).orEmpty(),
+            page = page,
+            totalPages = pages.size,
+        )
+    }
+
+    override suspend fun details(id: Int): Movie =
+        demoMovies.firstOrNull { it.id == id } ?: error("Этого фильма нет в демокаталоге.")
 }

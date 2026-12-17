@@ -15,6 +15,7 @@ import ru.kinoatlas.detail.*
 import ru.kinoatlas.domain.Movie
 import ru.kinoatlas.main.*
 import ru.kinoatlas.ui.*
+import ru.kinoatlas.network.demoMode
 
 @Composable
 fun App() {
@@ -64,6 +65,8 @@ private fun Library(
         ) {
             AtlasIcon(AtlasSymbol.Mark, tint = MaterialTheme.colorScheme.primary)
             Text("Киноатлас", style = MaterialTheme.typography.titleLarge)
+            if (demoMode) Text("Демо", style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (selected == null) {
             CatalogScreen(items, emptySet(), loading, failed, false, {}, { attempt++ },

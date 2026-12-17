@@ -6,10 +6,10 @@ import ru.kinoatlas.main.CatalogViewModel
 import ru.kinoatlas.detail.DetailViewModel
 import ru.kinoatlas.favorites.FavoritesViewModel
 import ru.kinoatlas.domain.*
-import ru.kinoatlas.network.DemoSource
+import ru.kinoatlas.network.createSource
 
 val dataModule = module {
-    single<MovieSource> { DemoSource() }
+    single<MovieSource> { createSource() }
     single { MovieRepository(get()) }
 }
 

@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 
+@Serializable data object Profile : NavKey
 @Serializable data object Catalog : NavKey
 @Serializable data object Favorites : NavKey
 @Serializable data class Details(val movieId: Int) : NavKey
@@ -20,6 +21,7 @@ internal fun rememberRoutes(): NavBackStack<NavKey> {
         SavedStateConfiguration {
             serializersModule = SerializersModule {
                 polymorphic(NavKey::class) {
+                    subclass(Profile::class, Profile.serializer())
                     subclass(Catalog::class, Catalog.serializer())
                     subclass(Favorites::class, Favorites.serializer())
                     subclass(Details::class, Details.serializer())

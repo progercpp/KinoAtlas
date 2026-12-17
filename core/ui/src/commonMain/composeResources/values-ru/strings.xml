@@ -1,0 +1,30 @@
+<resources>
+    <string name="atlas_catalog">Каталог</string>
+    <string name="atlas_favorites">Избранное</string>
+    <string name="atlas_save">В избранное</string>
+    <string name="atlas_saved">В избранном</string>
+    <string name="atlas_remove">Убрать из избранного</string>
+    <string name="atlas_back">Назад</string>
+    <string name="atlas_retry">Повторить</string>
+    <string name="atlas_error">Не удалось загрузить данные</string>
+    <string name="atlas_offline_error">Проверьте подключение к интернету и ключ API.</string>
+    <string name="atlas_empty_favorites">В избранном пока пусто</string>
+    <string name="atlas_favorites_hint">Нажмите на закладку на постере, чтобы сохранить фильм здесь.</string>
+    <string name="atlas_empty_catalog">Фильмов пока нет</string>
+    <string name="atlas_select_movie">Выберите фильм</string>
+    <string name="atlas_about">О фильме</string>
+    <string name="atlas_minutes">%1$d мин</string>
+    <string name="atlas_rating">Рейтинг %1$s из 10</string>
+    <string name="app_name">Киноатлас</string>
+    <string name="demo_label">Демо</string>
+    <string name="write_error">Не удалось изменить избранное · Закрыть</string>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_language">Язык приложения</string>
+    <string name="profile_russian">Русский</string>
+    <string name="profile_english">English</string>
+    <string name="profile_dark">Тёмная тема</string>
+    <string name="profile_demo">Демокаталог</string>
+    <string name="profile_live">Kinopoisk API Unofficial</string>
+    <string name="profile_demo_info">Фильмы из встроенной подборки доступны без ключа API. Избранное хранится на этом устройстве.</string>
+    <string name="profile_live_info">Каталог загружается из сети. Сохранённые фильмы можно открыть без интернета.</string>
+</resources>

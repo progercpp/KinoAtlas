@@ -22,4 +22,16 @@ class LaunchTest {
         compose.waitForIdle()
         compose.onNodeWithText("Киноатлас").assertIsDisplayed()
     }
+
+    @Test fun languageChangesOnScreen() {
+        compose.setContent { App() }
+        compose.onNodeWithTag("nav_profile").performClick()
+        compose.onNodeWithTag("language_en").performClick()
+        compose.onNodeWithText("App language").assertIsDisplayed()
+        compose.onNodeWithTag("nav_catalog").performClick()
+        compose.onAllNodesWithText("Catalog").assertCountEquals(2)
+        compose.onNodeWithTag("nav_profile").performClick()
+        compose.onNodeWithTag("language_ru").performClick()
+        compose.onNodeWithText("Язык приложения").assertIsDisplayed()
+    }
 }

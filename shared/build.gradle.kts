@@ -43,6 +43,7 @@ kotlin {
             implementation(project(":features:main"))
             implementation(project(":features:detail"))
             implementation(project(":features:favorites"))
+            implementation(project(":features:profile"))
             implementation(libs.navRuntime)
             implementation(libs.navUi)
             implementation(libs.navVm)

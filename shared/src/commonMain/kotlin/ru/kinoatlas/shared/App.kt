@@ -15,14 +15,24 @@ import ru.kinoatlas.favorites.*
 import ru.kinoatlas.main.*
 import ru.kinoatlas.network.demoMode
 import ru.kinoatlas.ui.AtlasTheme
+import ru.kinoatlas.profile.*
+import ru.kinoatlas.ui.resources.*
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun App() {
     val database = appDatabase()
-    KoinApplication(configuration = koinConfiguration { modules(appModules(database)) }) {
-        AtlasTheme(dark = true) {
-            Surface(color = MaterialTheme.colorScheme.background) {
-                Library()
+    val settings = rememberSettings()
+    KoinApplication(configuration = koinConfiguration {
+        modules(appModules(database) + profileModule(settings))
+    }) {
+        val profile = koinViewModel<ProfileViewModel>()
+        val preferences by profile.state.collectAsState()
+        WithLanguage(preferences.language) {
+            AtlasTheme(dark = preferences.dark) {
+                Surface(color = MaterialTheme.colorScheme.background) {
+                    Library(profile, preferences)
+                }
             }
         }
     }
@@ -30,6 +40,8 @@ fun App() {
 
 @Composable
 private fun Library(
+    profile: ProfileViewModel,
+    preferences: ProfileState,
     catalog: CatalogViewModel = koinViewModel(),
     detail: DetailViewModel = koinViewModel(),
     favorites: FavoritesViewModel = koinViewModel(),
@@ -50,7 +62,7 @@ private fun Library(
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         if (!inDetails) Header(demoMode)
         if (saved.writeFailed) {
-            TextButton(onClick = favorites::clearError) { Text("Не удалось изменить избранное · Закрыть") }
+            TextButton(onClick = favorites::clearError) { Text(stringResource(Res.string.write_error)) }
         }
         NavDisplay(
             backStack = stack,
@@ -69,6 +81,9 @@ private fun Library(
                         saved, favoritesGrid, nav::open, favorites::toggle,
                         favorites::observe, favorites::loadNextPage,
                     )
+                }
+                entry<Profile> {
+                    ProfileScreen(preferences, profile::setLanguage, profile::setDark, demoMode)
                 }
                 entry<Details> { route ->
                     val id = route.movieId

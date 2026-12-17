@@ -22,10 +22,10 @@ internal fun Header(demo: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         AtlasIcon(AtlasSymbol.Mark, Modifier.size(26.dp), MaterialTheme.colorScheme.primary)
-        Text("Киноатлас", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+        Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         if (demo) {
             Surface(shape = RoundedCornerShape(6.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-                Text("Демо", Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
+                Text(stringResource(Res.string.demo_label), Modifier.padding(horizontal = 7.dp, vertical = 3.dp),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
@@ -47,6 +47,12 @@ internal fun Sections(section: NavKey, select: (NavKey) -> Unit) {
             icon = { AtlasIcon(if (section == Favorites) AtlasSymbol.Saved else AtlasSymbol.Bookmark) },
             label = { Text(stringResource(Res.string.atlas_favorites)) },
             modifier = Modifier.testTag("nav_favorites")
+        )
+        NavigationBarItem(
+            selected = section == Profile, onClick = { select(Profile) },
+            icon = { AtlasIcon(AtlasSymbol.Profile) },
+            label = { Text(stringResource(Res.string.profile_title)) },
+            modifier = Modifier.testTag("nav_profile")
         )
     }
 }
